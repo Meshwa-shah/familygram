@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FamilyGram</title>
+
+    <style>
+  
+      #intro-loader {
+        position: fixed;
+        inset: 0;
+        background: #fefce8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      #intro-loader.exit {
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+      }
+
+      .brand {
+        text-align: center;
+        animation: scaleIn 1.2s ease forwards;
+      }
+
+      .brand h1 {
+        font-size: 3.2rem;
+        font-weight: 600;
+        color: #1f2937;
+        letter-spacing: 0.25em;
+        opacity: 0;
+        animation: textReveal 1.2s ease forwards;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      .brand h1 span {
+        color: #facc15;
+        letter-spacing: normal;
+      }
+
+      .underline {
+        margin: 14px auto 0;
+        height: 3px;
+        width: 0;
+        background: #facc15;
+        border-radius: 999px;
+        animation: lineReveal 1s ease forwards;
+        animation-delay: 0.6s;
+      }
+
+      @keyframes textReveal {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+          letter-spacing: 0.4em;
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          letter-spacing: 0.15em;
+        }
+      }
+
+      @keyframes lineReveal {
+        from {
+          width: 0;
+        }
+        to {
+          width: 80px;
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          transform: scale(0.96);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 🌼 INTRO -->
+    <div id="intro-loader">
+      <div class="brand">
+        <h1>
+          Family<span>Gram</span>
+        </h1>
+        <div class="underline"></div>
+      </div>
+    </div>
+
+    <!-- ⚛️ REACT ROOT -->
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+
+    <script>
+      window.addEventListener("load", () => {
+        const intro = document.getElementById("intro-loader");
+
+        setTimeout(() => {
+          intro.classList.add("exit");
+          setTimeout(() => intro.remove(), 800);
+        }, 2600);
+      });
+    </script>
+  </body>
+</html>
